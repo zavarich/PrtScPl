@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PrtSc+</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tray.css">
+</head>
+<body>
+    <div id="traymenu">
+        <button type="button" class="menu-item" id="mi-capture">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M2 5h3l1.5-2h3L11 5h3v9H2V5z" fill="none" stroke="currentColor"
+                      stroke-width="1.4" stroke-linejoin="round"/>
+                <circle cx="8" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <span class="label">Сделать скриншот</span>
+        </button>
+        <button type="button" class="menu-item" id="mi-autostart">
+            <span class="check" id="mi-check"></span>
+            <span class="label">Автозапуск с Windows</span>
+        </button>
+        <div class="menu-sep"></div>
+        <button type="button" class="menu-item danger" id="mi-quit">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M6.5 2.5h-4v11h4M8 8h6m-2.5-2.5L14 8l-2.5 2.5"
+                      fill="none" stroke="currentColor" stroke-width="1.6"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="label">Выход</span>
+        </button>
+    </div>
+    <script src="tray.js"></script>
+</body>
+</html>
