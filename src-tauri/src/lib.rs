@@ -165,6 +165,10 @@ fn build_tray_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::WebviewWindow
     let mut builder = WebviewWindowBuilder::new(app, "traymenu", WebviewUrl::App("tray.html".into()))
         .title("PrtSc+")
         .decorations(false)
+        .transparent(true)
+        // tao's DwmEnableBlurBehindWindow transparency is broken on Win10/11;
+        // WS_EX_NOREDIRECTIONBITMAP composites only the WebView2 alpha content.
+        .no_redirection_bitmap(true)
         .always_on_top(true)
         .skip_taskbar(true)
         .resizable(false)
@@ -172,7 +176,7 @@ fn build_tray_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::WebviewWindow
         .minimizable(false)
         .shadow(false)
         .visible(false)
-        .inner_size(232.0, 150.0);
+        .inner_size(200.0, 110.0);
     if let Ok(args) = std::env::var("PRTSCPL_BROWSER_ARGS") {
         builder = builder.additional_browser_args(&args);
     }
