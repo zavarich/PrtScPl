@@ -1,0 +1,42 @@
+<style>
+    .wrap { font-family: "Segoe UI", system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; color: #eceaf4; background: #14141a; min-height: 100vh; }
+    h1 { font-size: 20px; margin-bottom: 8px; }
+    p { font-size: 14px; line-height: 1.5; color: #b9b7c9; }
+    .pair { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0; }
+    figure { margin: 0; flex: 1 1 280px; }
+    figcaption { font-size: 13px; margin-bottom: 6px; color: #eceaf4; }
+    img { width: 100%; max-width: 100%; image-rendering: pixelated; border: 1px solid #35354a; border-radius: 8px; display: block; }
+    table { border-collapse: collapse; font-size: 13px; margin: 12px 0; width: 100%; }
+    th, td { border: 1px solid #35354a; padding: 5px 10px; text-align: left; }
+    th { background: #1c1c24; }
+    code { background: #1c1c24; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .ok { color: #34c759; }
+</style>
+<div class="wrap">
+    <h1>Прозрачность трей-меню: итог</h1>
+    <p>Финальный тест release-exe с <code>PRTSCPL_TEST_TRAY=1</code> после удаления <code>box-shadow</code> у <code>#traymenu</code>. Слева — десктоп до запуска, справа — открытое меню в том же месте.</p>
+    <div class="pair">
+        <figure>
+            <figcaption>До запуска (десктоп)</figcaption>
+            <img src="data:image/png;base64,__BEFORE_B64__" alt="Десктоп до запуска меню">
+        </figure>
+        <figure>
+            <figcaption>Меню открыто — углы прозрачные</figcaption>
+            <img src="data:image/png;base64,__AFTER_B64__" alt="Открытое трей-меню с прозрачными углами">
+        </figure>
+    </div>
+    <p><span class="ok">Все четыре угла окна пиксель-в-пиксель совпадают с десктопом</span> — фон вокруг скруглённой панели полностью прозрачный. Панель рендерится своим цветом (#1c1c24 = 28,28,36).</p>
+    <table>
+        <tr><th>Точка</th><th>Десктоп (RGB)</th><th>С меню (RGB)</th><th>Вывод</th></tr>
+        <tr><td>Угол TL+1</td><td>13,17,23</td><td>13,17,23</td><td>идентично — прозрачно</td></tr>
+        <tr><td>Угол TR-1</td><td>13,17,23</td><td>13,17,23</td><td>идентично — прозрачно</td></tr>
+        <tr><td>Угол BL+1</td><td>21,27,35</td><td>21,27,35</td><td>идентично — прозрачно</td></tr>
+        <tr><td>Угол BR-1</td><td>21,27,35</td><td>21,27,35</td><td>идентично — прозрачно</td></tr>
+        <tr><td>Центр панели</td><td>13,17,23</td><td>28,28,36</td><td>цвет панели #1c1c24</td></tr>
+    </table>
+    <p>Что понадобилось для прозрачного скруглённого popup на Windows 10/11:</p>
+    <p>1. <code>.transparent(true)</code> у <code>WebviewWindowBuilder</code> — фон WebView2 становится (0,0,0,0).<br>
+       2. <code>.no_redirection_bitmap(true)</code> — tao иначе использует сломанный на Win10/11 <code>DwmEnableBlurBehindWindow</code>; флаг ставит <code>WS_EX_NOREDIRECTIONBITMAP</code>.<br>
+       3. Прозрачный фон html/body в CSS (перекрывает <code>style.css</code>).<br>
+       4. Без <code>box-shadow</code> у панели — тень заполняла вырезы скруглений и обрезалась краями окна, создавая вид «квадратных непрозрачных углов».</p>
+</div>

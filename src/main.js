@@ -754,9 +754,8 @@ async function save() {
     if (!sel || busy) return;
     setBusy(true);
     try {
-        const path = await invoke('save_png', await cropBytes());
-        toast('Сохранено: ' + path);
-        setTimeout(closeOverlay, 1200);
+        await invoke('save_png', await cropBytes());
+        closeOverlay();
     } catch (e) {
         toast('Ошибка сохранения: ' + e);
         setBusy(false);
@@ -768,8 +767,7 @@ async function copy() {
     setBusy(true);
     try {
         await invoke('copy_png', await cropBytes());
-        toast('Скопировано в буфер обмена');
-        setTimeout(closeOverlay, 700);
+        closeOverlay();
     } catch (e) {
         toast('Ошибка копирования: ' + e);
         setBusy(false);
